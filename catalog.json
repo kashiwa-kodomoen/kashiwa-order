@@ -1,0 +1,13 @@
+[
+ {"id":"quilt","category":"通園用品","name":"キルトパッド","price":3290,"options":[],"note":"","image":""},
+ {"id":"bag","category":"通園用品","name":"広口リュック","price":3940,"options":["エンジ","グリーン"],"note":"色を選んでください","image":""},
+ {"id":"hat","category":"園服・帽子","name":"通園帽子","price":2900,"options":["S","M","L"],"note":"","image":""},
+ {"id":"winter","category":"園服・帽子","name":"冬園服","price":5800,"options":["S（100）","M（110）","L（120）","LL（130）","3L（140）"],"note":"","image":""},
+ {"id":"long-shirt","category":"体育着","name":"長袖体育着","price":3300,"options":["S（100）","M（110）","L（120）","LL（130）","3L（140）"],"note":"","image":""},
+ {"id":"long-pants-stock","category":"体育着","name":"長ズボン体育着（在庫限り）","price":1730,"options":["S（100）","L（120）","LL（130）","3L（140）"],"note":"在庫限り。Mサイズはありません。お渡しできるか園で確認します。","image":""},
+ {"id":"long-pants","category":"体育着","name":"長ズボン体育着","price":3400,"options":["S（100）","M（110）","L（120）","LL（130）","3L（140）"],"note":"","image":""},
+ {"id":"color-hat","category":"園服・帽子","name":"カラー帽子（ネックガード付）","price":1400,"options":["青（月）","緑（星）","ぼたん（花）","ピンク（宙・つぼみ）"],"note":"クラスに合う色を選んでください","image":""},
+ {"id":"cover","category":"通園用品","name":"防災クッションカバー","price":1150,"options":[],"note":"","image":""},
+ {"id":"summer-shirt","category":"夏の体育着","name":"半袖シャツ","price":2230,"options":["100cm","110cm","120cm","130cm"],"note":"男女共通","image":""},
+ {"id":"short-pants","category":"夏の体育着","name":"短パン","price":2230,"options":["100cm","110cm","120cm","130cm"],"note":"男女共通","image":""}
+]
