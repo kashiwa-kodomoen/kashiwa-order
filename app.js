@@ -2,6 +2,7 @@
 'use strict';
 const $=id=>document.getElementById(id), yen=n=>n.toLocaleString('ja-JP')+'円';
 const demo=new URLSearchParams(location.search).get('preview')==='1';
+const roomsByGrade={つぼみ:['つぼみ'],宙:['宙'],花:['ぞう','うさぎ','くま'],星:['ぞう','うさぎ','くま'],月:['ぞう','うさぎ','くま']};
 let products=[], choices={}, active='すべて', pending=null, busy=false;
 const endpoint=window.KASHIWA_CONFIG?.endpoint||'';
 function node(tag,text,cls){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;}
@@ -68,7 +69,11 @@ async function init(){
     if(demo){$('demo-notice').hidden=false;const response=await fetch('catalog.json');if(!response.ok)throw Error('確認用データを読み込めません。');data={products:await response.json(),classes:['ぞう','うさぎ','くま','つぼみ0･1歳','宙','花','星','月'],grades:['0歳児','1歳児','2歳児','年少（3歳児）','年中（4歳児）','年長（5歳児）']};}
     else{if(!endpoint)throw Error('ただいま受付の準備中です。園からのご案内をお待ちください。');data=await jsonp({action:'catalog'});}
     products=data.products;products.forEach(p=>choices[p.id]=[{option:'',quantity:0}]);
-    [['grade',data.grades],['room',data.classes]].forEach(([id,values])=>values.forEach(v=>{const o=node('option',v);o.value=v;$(id).append(o);}));
+    const grade=$('grade'),room=$('room');
+    const options=(select,values,placeholder)=>select.replaceChildren(new Option(placeholder,''),...values.map(value=>new Option(value,value)));
+    options(grade,Object.keys(roomsByGrade),'選んでください');
+    const syncRoom=()=>{const rooms=roomsByGrade[grade.value]||[];options(room,rooms,rooms.length?'選んでください':'学年を選んでください');room.disabled=rooms.length<=1;if(rooms.length===1)room.value=rooms[0];pending=null;};
+    grade.addEventListener('change',syncRoom);syncRoom();
     $('item-count').textContent=products.length+'品目';
     ['すべて',...new Set(products.map(p=>p.category))].forEach(category=>{const b=node('button',category);b.setAttribute('aria-pressed',category===active);b.onclick=()=>{active=category;[...$('categories').children].forEach(x=>x.setAttribute('aria-pressed',x===b));render();};$('categories').append(b);});
     render();if(!products.length)$('catalog').append(node('p','現在、お申し込みできる商品はありません。','loading'));
